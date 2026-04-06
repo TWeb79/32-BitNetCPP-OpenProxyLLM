@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  bitnet-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: bitnet-openai-server:latest
+    container_name: bitnet-server
+
+    restart: unless-stopped
+
+    ports:
+      - "${PORT:-8000}:8000"
+
+    volumes:
+      # Mount your models directory here.
+      # Place your .gguf model file inside ./models/ on the host.
+      - ./models:/models:ro
+
+    env_file:
+      - .env
+
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - MODEL_PATH=${MODEL_PATH:-/models/llama3-8b-1.58.gguf}
+      - MODEL_ID=${MODEL_ID:-llama-3-8b-1.58}
+      - THREADS=${THREADS:-0}
+      - CTX_SIZE=${CTX_SIZE:-4096}
+      - MAX_TOKENS_DEFAULT=${MAX_TOKENS_DEFAULT:-512}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-120}
+      - BITNET_BIN=/app/bitnet.cpp/build/bin/llama-cli
+
+    # Give the container access to all host CPUs
+    cpuset: "0-${CPU_MAX:-7}"
+
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+    # Raise the open-file limit for large models
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
