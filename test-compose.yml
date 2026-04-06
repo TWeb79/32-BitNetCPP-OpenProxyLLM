@@ -1,0 +1,9 @@
+version: "3.9"
+
+services:
+  test:
+    image: alpine
+    command: ["echo", "test"]
+
+# Project: 32
+# Ports: 8032 (dashboard), 8132 (FastAPI), 8232 (database)

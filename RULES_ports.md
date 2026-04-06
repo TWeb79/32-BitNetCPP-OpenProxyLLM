@@ -14,6 +14,8 @@ Ports are grouped by service type:
 | 80xx       | Project web dashboards    |
 | 81xx       | FastAPI services          |
 | 82xx       | Databases                 |
+| 89xx       | LLM                       |
+
 
 Each project is assigned a unique two-digit identifier that maps consistently across services.
 
@@ -24,6 +26,7 @@ Project ID: NN
 Web Dashboard: 80NN
 FastAPI Service: 81NN
 Database: 82NN
+LLM : 89NN
 ```
 
 Example:
@@ -34,6 +37,7 @@ Project ID 23 → "project x"
 8023 → Web dashboard (project x)
 8123 → FastAPI service (project x)
 8223 → Database (project x)
+8923 → LLM (project x)
 ```
 
 ---
@@ -160,3 +164,29 @@ Suggested reserved ranges:
 85xx → experimental services
 86xx → admin tools
 ```
+
+---
+
+## Project 30 Allocation
+
+For this project, the following ports are allocated following the 8x30<environment> pattern:
+
+| Port | Service Type              | Docker Service   |
+| ---- | ---------------------- | ------------- |
+| 8030 | Web dashboard          | brain-frontend |
+| 8130 | FastAPI service       | brain-api      |
+| 8230 | Database              | (reserved)    |
+| 8330 | Background workers    | (reserved)    |
+| 8430 | Vector database       | (reserved)    |
+| 8530 | Experimental services | (reserved)    |
+| 8630 | Admin tools           | (reserved)    |
+
+Pattern: `8` + service_category + project_number
+
+- Service category 0 = web dashboard (80xx)
+- Service category 1 = FastAPI (81xx)
+- Service category 2 = database (82xx)
+- Service category 3 = background workers (83xx)
+- Service category 4 = vector databases (84xx)
+- Service category 5 = experimental (85xx)
+- Service category 6 = admin tools (86xx)
